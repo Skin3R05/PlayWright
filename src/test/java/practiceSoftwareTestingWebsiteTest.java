@@ -1,16 +1,23 @@
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserType;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.util.List;
 
 public class practiceSoftwareTestingWebsiteTest {
     @Test
     public void shouldSearchForPliers() {
         try(Playwright pw = Playwright.create()) {
-            Browser browser = pw.firefox().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(5000));
-            Page page = browser.newPage();
+            BrowserType.LaunchOptions options = new BrowserType.LaunchOptions()
+                    .setHeadless(false)
+                    .setSlowMo(200)
+                    .setArgs(List.of("--window-size=1280,800"));
+
+            Browser browser = pw.chromium().launch(options);
+            BrowserContext context = browser.newContext(
+                    new Browser.NewContextOptions().setViewportSize(null)
+            );
+            Page page = context.newPage();
             try {
                 page.navigate("https://www.practicesoftwaretesting.com");
                 page.locator("[placeholder=Search]").fill("Pliers");
