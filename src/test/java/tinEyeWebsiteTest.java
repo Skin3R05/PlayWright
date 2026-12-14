@@ -14,6 +14,10 @@ public class tinEyeWebsiteTest {
             if(!"TinEye Reverse Image Search".equals(title)){
                 throw new AssertionError("Unexpected page title: " + title);
             }
+            String h1 = page.locator("h1").innerText();
+            if(!"Reverse Image Search".equals(h1)){
+                throw new AssertionError("Unexpected page head: " + h1);
+            }
             System.out.println("TEST PASSED");
             page.close();
             browser.close();
