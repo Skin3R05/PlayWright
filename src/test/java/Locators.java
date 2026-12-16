@@ -1,7 +1,4 @@
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserType;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
@@ -57,5 +54,13 @@ public class Locators {
             page.navigate(Constants.PRACTICE_SOFTWARE_TESTING_URL);
             assertThat(page.getByText("Practice Black Box Testing & Bug Hunting", new Page.GetByTextOptions().setExact(true))).isVisible();
             }
+    }
+
+    @Test
+    public void openCardTest() {
+        try(Page page = browser.newPage()) {
+            page.navigate(Constants.PRACTICE_SOFTWARE_TESTING_URL);
+            page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Bolt Cutters")).click();
+        }
     }
 }
