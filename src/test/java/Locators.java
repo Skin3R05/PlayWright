@@ -63,4 +63,14 @@ public class Locators {
             page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Bolt Cutters")).click();
         }
     }
+
+    @Test
+    public void openCardByFilteringTest() {
+        try(Page page = browser.newPage()) {
+            page.navigate(Constants.PRACTICE_SOFTWARE_TESTING_URL);
+            page.getByRole(AriaRole.HEADING)
+                    .filter(new Locator.FilterOptions().setHasText("Bolt Cutters"))
+                    .click();
+        }
+    }
 }
