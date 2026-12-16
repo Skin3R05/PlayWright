@@ -7,6 +7,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
 public class Locators {
     private Playwright playwright;
     private Browser browser;
@@ -47,5 +49,13 @@ public class Locators {
             page.navigate(Constants.PRACTICE_SOFTWARE_TESTING_URL);
             page.getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName("Hammer")).click();
         }
+    }
+
+    @Test
+    public void isTextVisibleTest() {
+        try(Page page = browser.newPage()) {
+            page.navigate(Constants.PRACTICE_SOFTWARE_TESTING_URL);
+            assertThat(page.getByText("Practice Black Box Testing & Bug Hunting", new Page.GetByTextOptions().setExact(true))).isVisible();
+            }
     }
 }
